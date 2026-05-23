@@ -1,0 +1,31 @@
+{
+messageID: MSG001
+messageHash: MS:2:WM
+recipient: +27123456789
+message: would you like pizza or ice cream
+}{
+messageID: 704419
+messageHash: 70:2:YESSIR
+recipient: +27124356789
+message: yes but unfortunately i wont be available but i spoke to sir
+}{
+messageID: 366510
+messageHash: 36:2:HINOT
+recipient: +27333334567
+message: hi im im not
+}{
+messageID: 0756602549
+messageHash: 07:2:THETODAY
+recipient: +27123356689
+message: the wheather was a bit cold today
+}{
+messageID: 1483411878
+messageHash: 14:1:HITONIGHT
+recipient: +27718693002
+message: Hi Mike can you join us for dinner tonight
+}{
+messageID: 5065594280
+messageHash: 50:3:MAHLOGONOLOTEST?
+recipient: +27725830850
+message: Mahlogonolo did you see the marks test?
+}
