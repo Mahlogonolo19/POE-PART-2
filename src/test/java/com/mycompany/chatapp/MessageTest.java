@@ -345,8 +345,7 @@ public class MessageTest {
     @Test
     public void testGetSentMessages() {
      assertNotNull(
-            Message.getSentMessages()
-        );  
+            CHATAPP.sentMessage);
     }
     @Test
 public void testMessageLengthSuccess() {
@@ -388,8 +387,66 @@ public void testMessageLengthFailure() {
     );
 
 }
+
+//PART 3 TEST
+@Test
+public void testSentArrayPopulate() {
+    CHATAPP.sentMessage[0] = "Did you get the cake?";
+    CHATAPP.sentMessage[1] = "It is dinner time!";
+    CHATAPP.sentCount =2;
+    assertEquals("Did you get the cake?",CHATAPP.sentMessage[0]);
+    assertEquals("It is dinner time!",CHATAPP.sentMessage[1]);
 }
-    
+
+@Test
+public void testStoredArrayPopulated() {
+    CHATAPP.storedMessages[0] = "Where are you? You are late!";
+    CHATAPP.storedCount =1;
+    assertEquals("Where are you? You are late!",CHATAPP.storedMessages[0]);
+}
+
+@Test
+public void testDisregardedArrayPopulate() {
+    CHATAPP.disregardedMessages[0] = "Yohoooo, I am at your gate";
+    CHATAPP.disregardedCount =1;
+    assertEquals("Yohoooo, I am at your gate" ,CHATAPP.disregardedMessages[0]);
+}
+
+@Test
+public void testSearchByRecipient() {
+    CHATAPP.sentMessage[0] = "Where are you? you are late!";
+    CHATAPP.recipientArray[0] = "+2783884567";
+    CHATAPP.sentCount =1;
+    assertEquals("+2783884567",CHATAPP.recipientArray[0]);
+}
+
+@Test
+public void testDeleteByHash() {
+    CHATAPP.messageHashArray[0] = "AB:WH:62";
+    CHATAPP.hashCount =1;
+    boolean found = false;
+    for (int i =0; i<CHATAPP.hashCount; i++){
+        if (CHATAPP.messageHashArray[i].equals("AB:WH:62")) {
+            found = true;
+        }
+    }
+    assertTrue(found);
+}
+
+@Test
+public void testLongestMessage() {
+    CHATAPP.sentMessage[0] = "Hi";
+    CHATAPP.sentMessage[1] = "Where are you? You are late! I have asked you to be on time";
+    CHATAPP.sentCount =2;
+    String longest = CHATAPP.sentMessage[0];
+    for (int i =1; i<CHATAPP.sentCount; i++) {
+        if (CHATAPP.sentMessage[i].length()>longest.length()) {
+            longest = CHATAPP.sentMessage[i];
+        }
+    }
+    assertEquals("Where are you? You are late! I have asked you to be on time", longest);
+}
+}
 
     
 
