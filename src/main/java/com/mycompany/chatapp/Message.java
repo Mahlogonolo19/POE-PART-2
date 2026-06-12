@@ -8,22 +8,20 @@ package com.mycompany.chatapp;
  *
  * @author User
  */
-import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 import java.io.FileWriter;
 import java.io.IOException;
 
 public class Message {
-    
+  
   private String recipient;
   private String messageText;
   private String messageID;
   private String messageHash;
   private int messageNumber;
+  private static int totalMessageSent =0;
   
-  private static ArrayList<String> sentMessages = new ArrayList<>();
-  private static int totalMessageSent = 0;
   
   //constructor
   public Message(String recipient, String messageText, int messageNumber) {
@@ -82,8 +80,6 @@ public String sentMessage(Scanner scanner) {
       switch (option) {
           case "1":
             totalMessageSent++;
-            sentMessages.add(printMessage());
-            
             return "Message sent successfully";
             
           case "2":
@@ -148,7 +144,6 @@ public String sentMessage(Scanner scanner) {
     public String getMessageHash() { return messageHash; }
     public String getRecipient()   { return recipient; }
     public String getMessageText() { return messageText; }
+    public int getMessageNumber()  { return messageNumber; }
 
-    public static ArrayList<String> getSentMessages() { return sentMessages;
 }
-} 
